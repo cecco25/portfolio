@@ -70,18 +70,24 @@
 }
 
 @layer components {
-  /* Typography for rendered case study markdown. */
-  .case-study {
-    counter-reset: cs-section;
-
-    & h2 {
-      counter-increment: cs-section;
-      @apply mt-16 mb-5 scroll-mt-24 text-2xl/tight font-bold text-balance text-body-text first:mt-0;
+  @media (prefers-reduced-motion: no-preference) {
+    .art-draw {
+      stroke-dasharray: 1;
+      animation: art-draw 1.2s ease-in-out 0.2s backwards;
     }
 
-    & h2::before {
-      content: counter(cs-section, decimal-leading-zero) " —";
-      @apply mb-2 block font-display text-xs font-normal tracking-[0.15em] text-primary;
+    @keyframes art-draw {
+      from {
+        stroke-dashoffset: 1;
+        fill-opacity: 0;
+      }
+    }
+  }
+
+  /* Typography for rendered case study markdown */
+  .case-study {
+    & h2 {
+      @apply mt-12 mb-4 scroll-mt-24 text-2xl/tight font-bold text-balance text-body-text first:mt-0;
     }
 
     & h3 {
@@ -91,7 +97,7 @@
     & p,
     & li,
     & td {
-      @apply leading-[1.8] text-muted;
+      @apply leading-[1.7] text-body-text/80;
     }
 
     & p + p {

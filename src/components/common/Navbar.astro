@@ -10,7 +10,7 @@ const links = [
 ];
 ---
 
-<header class='border-body-text/10 w-full border-b px-4 py-4'>
+<header id='top' class='border-body-text/10 w-full border-b px-4 py-4'>
 	<nav class='flex flex-col w-full md:flex-row md:items-center justify-between'>
 		<a
 			href='/'
@@ -25,15 +25,13 @@ const links = [
 			data-open='false'
 		>
 			<ul class='flex flex-col items-start md:flex-row md:items-center gap-1 sm:gap-2'>
-				{
-					links.map((link) => (
-						<li>
-							<Link href={link.href} cta={link.cta}>
-								{link.label}
-							</Link>
-						</li>
-					))
-				}
+				{links.map((link) => (
+					<li>
+						<Link href={link.href} cta={link.cta}>
+							{link.label}
+						</Link>
+					</li>
+				))}
 			</ul>
 		</div>
 	</nav>

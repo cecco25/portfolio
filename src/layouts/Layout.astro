@@ -106,7 +106,8 @@ const personSchema = {
 	});
 
 	const scrollToTarget = (target: Element) => {
-		smoother.scrollTo(target, !prefersReducedMotion, 'top top');
+		const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+		smoother.scrollTo(target, !prefersReducedMotion, `top ${offset}px`);
 	};
 
 	if (window.location.hash) {
@@ -129,7 +130,6 @@ const personSchema = {
 
 			const target = document.querySelector(hash);
 			if (!target) {
-				// Section lives on the homepage, not this page — navigate there.
 				window.location.href = href.startsWith('/#') ? href : `/${href}`;
 				return;
 			}

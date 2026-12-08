@@ -9,7 +9,6 @@ const projects = defineCollection({
     description: z.string(),
     order: z.number(),
     kind: z.enum(["client", "university"]).default("client"),
-    // Most important first: the homepage only shows the first few.
     stack: z.array(z.string()),
     role: z.string(),
     type: z.string(),

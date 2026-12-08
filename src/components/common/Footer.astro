@@ -1,8 +1,8 @@
 ---
+import ArrowUp from 'phosphor-astro/ArrowUp.astro';
 import EnvelopeSimple from 'phosphor-astro/EnvelopeSimple.astro';
 import GithubLogo from 'phosphor-astro/GithubLogo.astro';
 import LinkedinLogo from 'phosphor-astro/LinkedinLogo.astro';
-import ArrowUp from 'phosphor-astro/ArrowUp.astro';
 
 const email = 'cecchinimichael.code@gmail.com';
 const year = new Date().getFullYear();
@@ -25,29 +25,27 @@ const socials = [
 		</p>
 
 		<div class='flex items-center gap-5'>
-			{
-				socials.map((social) => {
-					const IconComponent = social.icon;
+			{socials.map((social) => {
+				const IconComponent = social.icon;
 
-					return (
-						<a
-							href={social.href}
-							target={social.name === 'Email' ? undefined : '_blank'}
-							rel={social.name === 'Email' ? undefined : 'noopener noreferrer'}
-							aria-label={social.name}
-							class='text-muted transition-colors hover:text-primary'
-							title={social.name}
-						>
-							<IconComponent width={16} height={16} />
-						</a>
-					);
-				})
-			}
+				return (
+					<a
+						href={social.href}
+						target={social.name === 'Email' ? undefined : '_blank'}
+						rel={social.name === 'Email' ? undefined : 'noopener noreferrer'}
+						aria-label={social.name}
+						class='text-muted transition-colors hover:text-primary'
+						title={social.name}
+					>
+						<IconComponent width={16} height={16} />
+					</a>
+				);
+			})}
 
 			<span class='border-body-text/10 h-4 w-px border-l' aria-hidden='true'></span>
 
 			<a
-				href='/#hero'
+				href='#top'
 				aria-label='Back to top'
 				class='group text-muted transition-colors hover:text-primary'
 				title='Back to top'
