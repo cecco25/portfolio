@@ -12,70 +12,46 @@ timeline: Nov 2025 – present
 
 Our client runs standardized fitness and wellbeing assessments: handgrip strength, sit-and-reach,
 balance, VO₂max on a cycle ergometer, and psychological scales like POMS-SF and Flourishing. Each
-one has its own scoring rules, and before this project they were all worked out by hand.
+one has its own scoring rules, and they were all worked out by hand.
 
-That caused a chain of smaller problems. There was no history per participant, so tracking progress
-meant digging through old sheets. There was no clean way to share a test with a group for a set
-period. And participants typed their age, weight, and height again for every single test.
+Tracking a participant's progress meant digging through old sheets. There was no clean way to share
+a test with a group for a set period, and participants entered their age, weight, and height again
+for every test.
 
 ## What we built
 
 A web app, also installable as a PWA, with two sides to it.
 
-- **Admins** build questionnaires from ready-made assessment templates or from scratch: sections,
-  four question types, validation and scoring rules, drag-and-drop ordering. They then share them
-  with users or groups for a fixed time window.
+- **Admins** build questionnaires from assessment templates or from scratch, with four question
+  types, validation and scoring rules, and drag-and-drop ordering. They share them with users or
+  groups for a fixed time window.
 - **Participants** fill them in from any device and are notified by email, push, or in-app.
 
-Scores are calculated as soon as a questionnaire is submitted. Admins get per-sheet and per-folder
-reports, PDF exports, and trend charts that show how each participant changes over repeated
+Eight standardized assessments are scored as soon as they're submitted. Admins get per-sheet and
+per-folder reports, PDF exports, and charts showing how each participant changes over repeated
 sessions. Access is role-based (user, admin, developer), built on Better Auth.
 
-## Decisions worth explaining
+Deploys to Plesk go through a manually triggered GitHub Action that also drafts a changelog.
 
-**One folder per feature.** Each domain (questionnaires, shares, reports, notifications and so on)
-lives in `src/features/<name>/` with its own actions, components, and logic, while route files only
-wire things together. With twelve domains, this is what keeps a change to reports from leaking into
-sharing.
+## Key decisions
 
-**Logic in services, not in route handlers.** Business logic used to sit inside API routes. Moving
-it into services such as `section.service.ts` let Server Actions and REST endpoints share the same
-code instead of slowly drifting apart.
+**One module per assessment.** No two formulas are alike, so each template is a self-contained
+module that declares its own questions and calculations. Storage and reporting are shared. Adding an
+assessment means writing one new module.
 
-**Typed JSON instead of a table per template.** Every assessment needs a differently shaped
-configuration. Storing it as JSON means adding a template doesn't require a migration, and
-`prisma-json-types-generator` keeps those columns typed, so the compiler still catches mistakes.
+**Typed JSON for configuration.** Every assessment needs a differently shaped configuration. Storing
+it as JSON means a new template doesn't need a migration, and `prisma-json-types-generator` keeps
+those columns typed, so the compiler still catches mistakes.
 
-**Asking for profile data only once.** We noticed the same four questions (age, sex, weight,
-height) showed up in almost every template. So we added a dedicated `PROFILE` section whose
-questions map straight to fields on the user. The app adds or removes them depending on which
-calculations a questionnaire actually uses, and prefills them with the latest values next time.
-Participants can still correct them if something changed.
+**Asking for profile data only once.** Age, sex, weight, and height showed up in almost every
+template, so we added a `PROFILE` section whose questions map to fields on the user. The app
+includes only the ones a questionnaire's calculations use and prefills them with the latest values.
+Participants can still correct them.
 
-## The hard parts
+**Shared services, one folder per feature.** Business logic used to sit inside API routes. We moved
+it into services such as `section.service.ts`, so Server Actions and REST endpoints run the same
+code. Each of the twelve domains has its own folder in `src/features/`, which keeps a change to
+reports from leaking into sharing.
 
-**No two formulas are alike.** This was the main source of complexity. The answer was to make each
-template a self-contained module that declares its own questions and calculations, while storage
-and reporting stay shared. Adding a new assessment now means writing one new module.
-
-**Major upgrades.** Moving TypeScript, pdfjs, and react-email up a major version each meant doing
-the minor bumps first, then one major at a time, and fixing breaking changes along the way. For
-example, pdfjs's `getDocument` now expects a `{ url }` object.
-
-**Editing on a phone.** The question editors were unusable on small screens at first. We collapsed
-them into compact rows with a layout built specifically for mobile.
-
-## How we work
-
-TypeScript runs in strict mode, and type checks, Oxlint, and Oxfmt run on every commit through Husky.
-The same Zod schemas validate both forms and server actions. Commits follow Conventional Commits, an
-AI reviewer comments on each pull request, and deploys to Plesk go through a manually triggered
-GitHub Action that also drafts a changelog. For recursive folder queries we use typed raw SQL
-through Prisma.
-
-## Outcome
-
-Scoring is now automatic for eight standardized assessments, each participant has a single source
-of profile data that follows them across questionnaires, and admins can see progress over time
-instead of reconstructing it by hand. Adding a new kind of assessment is a contained piece of work
-rather than a change across the codebase.
+**A separate mobile editor.** The question editors were unusable on small screens at first. We
+collapsed them into compact rows with a layout built for phones.

@@ -1,6 +1,6 @@
 ---
 title: Newsletter Contact Manager
-description: An internal tool that finds the people sales agents know who aren't yet on the company newsletter, lets them tidy up the list, and sends it straight to Mailchimp.
+description: An internal tool that finds sales agents' contacts who aren't on the company newsletter yet and adds them to Mailchimp.
 order: 3
 stack: [Laravel, React, MySQL, Inertia, TypeScript, Mailchimp, Tailwind CSS, Shadcn UI, Google]
 role: Full-stack developer (2-person team)
@@ -10,71 +10,47 @@ timeline: Apr – Aug 2025
 
 ## The problem
 
-Our client is a company whose sales agents keep their customers and prospects in their Google
-contacts. Marketing runs the newsletter from Mailchimp, and the official customer
-list lives in the company ERP. These three never talked to each other.
+Our client's sales agents keep customers and prospects in their Google contacts. Marketing runs the
+newsletter from Mailchimp, and the official customer list lives in the company ERP. None of them
+were connected.
 
-Growing the newsletter meant someone exporting CSVs from three places and comparing email
-addresses by hand: who is already subscribed, who unsubscribed and must not be added back, who is
-already a customer in the ERP. It was slow and easy to get wrong, and getting it wrong with
-unsubscribed people is exactly the kind of mistake you can't afford.
+Growing the newsletter meant exporting CSVs from all three and comparing email addresses by hand:
+who is already subscribed, who unsubscribed and must not be added back, who is already a customer.
+It was slow and easy to get wrong.
 
 ## What we built
 
-A web app where each agent signs in, connects their Google account once, and gets a list of
-contacts that are **genuinely new**: not in Mailchimp in any state, not already in the ERP under
-their name, and not on their personal "never add" list.
+A web app where each agent signs in, connects their Google account once, and gets a list of new
+contacts: not in Mailchimp in any state, not already in the ERP under their name, and not on their
+personal "never add" list.
 
-From there the list opens in a spreadsheet-like editor. Agents fix names, fill in the company,
-sector, type, and region, apply changes to many rows at once, and send each contact to Mailchimp
-with the right tags. Their own name is attached as the agent tag, so marketing knows who each
-subscriber belongs to.
+The list opens in a spreadsheet-like editor. Agents fix names, fill in the company, sector, type,
+and region, edit many rows at once, and send contacts to Mailchimp. Each one is tagged with the
+agent's name, so marketing knows who the subscriber belongs to. In the first version, agents
+downloaded a CSV, edited it, and uploaded it to Mailchimp themselves.
 
-There are three roles. **Agents** work their own contacts. **Editors** look after ERP records no
-agent covers, such as suppliers or customers without an assigned salesperson. **Admins** create
-users and manage settings.
+Agents work their own contacts. Editors look after ERP records no agent covers, such as suppliers,
+and admins manage users and settings.
 
-## Decisions worth explaining
+It's built with Laravel and Inertia: controllers render React pages directly, so there is no
+separate API to maintain.
 
-**Keeping Mailchimp in our own database.** Comparing against Mailchimp live on every request would
-have meant paging through the whole audience each time. Instead, a scheduled command copies the
-audience into the database twice a day, a hundred members at a time. It saves its progress as it
-goes, so an interrupted sync resumes where it stopped, and it restarts from scratch if the audience
-size changed in the meantime. Contacts added from the app are also written locally straight away,
-so they don't show up as "new" again before the next sync.
+## Key decisions
 
-**Reading the ERP from where it already was.** The ERP already dropped a CSV export on an FTP server, so rather than asking for an integration that didn't exist, the app reads that CSV through
-Laravel's filesystem layer. It cleans the data on the way in: `NULL` emails are skipped, phone
-numbers fall back across three columns, and each record is matched to its agent by name.
+**A local copy of Mailchimp.** Checking Mailchimp live would mean paging through the whole audience
+on every request. A scheduled command copies it into our database twice a day, a hundred members at
+a time. An interrupted sync resumes where it stopped, or restarts if the audience size has changed.
+Contacts added from the app are saved locally straight away, so they don't show up as new again.
 
-**Google access that keeps working.** Agents grant read-only access to their contacts and "other
-contacts" (the people Gmail remembers from past emails) with offline access. The app stores the
-refresh token and renews the access token quietly when it expires. If Google revokes it, the tokens
-are cleared and the agent is asked to reconnect instead of seeing an error.
+**Reading the ERP's CSV export.** The ERP already dropped a CSV on an FTP server, so the app reads
+that. It skips `NULL` emails, looks for a phone number across three columns, and matches each
+record to its agent by name.
 
-**Inertia instead of an API.** Laravel controllers render React pages directly, so routing, auth,
-and validation stay on the server, while the editor gets the interactivity of a React app. For a
-small internal tool, not maintaining a separate API was a big saving.
+**Never re-adding someone who opted out.** Emails are compared in lowercase, and anyone who was ever
+subscribed, unsubscribed, or cleaned in Mailchimp is excluded. The app also refuses to send a
+contact if the agent's name doesn't match a Mailchimp group, so no subscriber ends up without an
+owner.
 
-## The hard parts
-
-**Matching people across systems.** The same person can appear with different capitalisation, in
-several Mailchimp states, or in the ERP under a slightly different agent name. Every comparison
-normalises emails to lowercase, and the "new" check excludes anyone who was ever cleaned,
-subscribed, or unsubscribed, so a person who opted out is never added back.
-
-**Mapping to Mailchimp's model.** Agent, sector, type, and region are Mailchimp interest groups,
-not plain fields. The app reads the groups from Mailchimp and matches the agent's name to the right
-one, and it refuses to send a contact whose agent doesn't match, instead of creating a subscriber
-nobody owns.
-
-**Moving away from files.** The first version had agents download a CSV, edit it, and upload it to
-Mailchimp themselves. Once the direct Mailchimp integration was ready, we removed that round trip.
-Contacts now go from the editor to Mailchimp in one click.
-
-## Outcome
-
-Finding new newsletter contacts went from a manual three-way comparison of spreadsheets to a list
-that is ready when the agent opens the app. Unsubscribed people are filtered out by design, every
-subscriber arrives tagged with the right agent and segment, and contacts no agent covers have a
-clear owner in the editor role.
+**Staying connected to Google.** Agents grant read-only access to their contacts and "other
+contacts" (the people Gmail remembers from past emails). The app renews access tokens when they
+expire. If Google revokes access, the agent is asked to reconnect.
