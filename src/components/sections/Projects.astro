@@ -1,8 +1,8 @@
 ---
+import TechIcon from '@components/ui/tech-icon.astro';
 import { getCollection } from 'astro:content';
 import ArrowUpRight from 'phosphor-astro/ArrowUpRight.astro';
 import GithubLogo from 'phosphor-astro/GithubLogo.astro';
-import TechIcon from '@components/ui/tech-icon.astro';
 
 interface Project {
 	title: string;
@@ -21,6 +21,14 @@ const openSource: Project[] = [
 			'A boilerplate template for kicking off new projects fast, wired up with Better-Auth for authentication and a PostgreSQL database out of the box.',
 		stack: ['Next.js', 'Better-Auth', 'PostgreSQL'],
 		href: 'https://github.com/MicrowebPG/nextjs-template',
+		external: true,
+	},
+	{
+		title: 'Cardigan',
+		description:
+			'A loyalty card wallet that scans barcodes with the camera and shows them at the checkout. It works offline and can sync cards between devices.',
+		stack: ['SvelteKit', 'Supabase', 'PWA'],
+		href: 'https://github.com/cecco25/cardigan',
 		external: true,
 	},
 ];

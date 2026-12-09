@@ -20,6 +20,9 @@ import iconTraefik from "simple-icons/icons/traefikproxy.svg?raw";
 import iconVue from "simple-icons/icons/vuedotjs.svg?raw";
 import iconGoogle from "simple-icons/icons/google.svg?raw";
 import iconMailchimp from "simple-icons/icons/mailchimp.svg?raw";
+import iconSvelte from "simple-icons/icons/svelte.svg?raw";
+import iconSupabase from "simple-icons/icons/supabase.svg?raw";
+import iconPwa from "simple-icons/icons/pwa.svg?raw";
 
 const stripTitle = (svg: string) =>
   svg.replace(/<title>.*?<\/title>/, "").replace('role="img"', 'aria-hidden="true"');
@@ -47,4 +50,7 @@ export const techIcons: Record<string, string> = {
   Traefik: stripTitle(iconTraefik),
   Mailchimp: stripTitle(iconMailchimp),
   Google: stripTitle(iconGoogle),
+  SvelteKit: stripTitle(iconSvelte),
+  Supabase: stripTitle(iconSupabase),
+  PWA: stripTitle(iconPwa),
 };
