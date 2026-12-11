@@ -1,6 +1,6 @@
 ---
 title: Fitness Platform
-description: A platform where fitness professionals build standardized assessments, share them with participants, and get scored reports back automatically.
+description: Fitness professionals build standardized assessments, share them with participants, and get scored reports back automatically.
 order: 1
 stack: [Next.js, React, MariaDB, TypeScript, Prisma, Tailwind CSS, Better-Auth]
 role: Full-stack developer (2-person team)

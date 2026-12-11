@@ -1,6 +1,6 @@
 ---
 title: Parcel Delivery Platform
-description: A platform where dispatchers plan delivery routes on a map and couriers scan, deliver, and sign off parcels from their phones.
+description: Dispatchers plan delivery routes on a map, and couriers scan, deliver, and sign off parcels from their phones.
 order: 2
 stack: [Next.js, React, MariaDB, TypeScript, Prisma, Leaflet, Shadcn UI, Better-Auth]
 role: Full-stack developer (2-person team)
@@ -54,6 +54,3 @@ about a parcel can be answered from its history instead of a phone call.
 
 **Courier screens for one hand and bad light.** They have big touch targets, a torch toggle on the
 scanner, manual entry for damaged labels, and a scan history that shows which codes have been saved.
-
-**A repository layer.** In our largest refactor, we moved database queries into repositories and
-business logic into services, leaving routes as thin wrappers.

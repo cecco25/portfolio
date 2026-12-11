@@ -59,7 +59,7 @@ Validation loads the purchase with a pessimistic write lock (`SELECT … FOR UPD
 second request waits for the first transaction to commit, sees that the ticket has already been
 validated, and gets back `409 Conflict`. The scanner shows "Already validated — entry denied".
 
-We tested it the obvious way: two phones, one QR code, scanning together.
+We tested it with two phones scanning the same QR code at once.
 
 ## What I'd do differently
 
