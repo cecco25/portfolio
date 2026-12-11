@@ -7,23 +7,23 @@ import GridBg from '../ui/grid-bg.vue';
 
 	<div class='my-auto flex flex-col-reverse gap-4 py-8 px-8 md:max-w-[85%] lg:flex-col'>
 		<p id='hero-sub' class='text-muted [&_strong]:text-body-text text-sm opacity-0 sm:text-lg'>
-			Turning ideas into <strong>real web products</strong>.
+			I build internal tools, client platforms, and web apps you can install on your phone.
 		</p>
 		<h1
 			id='hero-title'
 			class='mt-1 overflow-hidden text-4xl sm:text-6xl md:text-8xl lg:text-[100px]/[120px]'
-			aria-label='Full-Stack Developer building for the modern web'
+			aria-label='Full-Stack Developer, from schema to screen'
 		>
-			<span aria-hidden='true'
-				>Full-Stack Developer building for the <span class='text-primary'>modern web</span></span
-			>
+			<span aria-hidden='true'>
+				Full-Stack Developer, from <span class='text-primary'>schema to screen</span>
+			</span>
 		</h1>
 	</div>
 </section>
 
 <script>
-	import { gsap } from 'gsap';
 	import { splitTitleChars } from '@lib/split-title';
+	import { gsap } from 'gsap';
 
 	const title = document.getElementById('hero-title') as HTMLElement;
 	const sub = document.getElementById('hero-sub') as HTMLElement;
