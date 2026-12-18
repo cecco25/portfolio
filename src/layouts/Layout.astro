@@ -41,6 +41,39 @@ const personSchema = {
 		<meta charset='UTF-8' />
 		<meta name='viewport' content='width=device-width, initial-scale=1' />
 		<meta name='theme-color' content='#1f2329' />
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+				const themeColor = document.querySelector('meta[name="theme-color"]');
+
+				const readPreference = () => {
+					try {
+						const saved = localStorage.getItem('theme');
+						return saved === 'light' || saved === 'dark' ? saved : 'system';
+					} catch {
+						return 'system';
+					}
+				};
+
+				const apply = (preference) => {
+					const systemTheme = systemLight.matches ? 'light' : 'dark';
+					const theme = preference === 'system' ? systemTheme : preference;
+					root.dataset.themePreference = preference;
+					root.dataset.theme = theme;
+					themeColor.content = theme === 'light' ? '#fbf6f2' : '#1f2329';
+				};
+
+				apply(readPreference());
+
+				document.addEventListener('themechange', (event) => apply(event.detail));
+				systemLight.addEventListener('change', () => apply(root.dataset.themePreference));
+				window.addEventListener('storage', () => apply(readPreference()));
+				window.addEventListener('pageshow', (event) => {
+					if (event.persisted) apply(readPreference());
+				});
+			})();
+		</script>
 		<meta name='description' content={description} />
 		<link rel='canonical' href={canonicalURL} />
 		<link rel='preconnect' href='https://fonts.googleapis.com' />

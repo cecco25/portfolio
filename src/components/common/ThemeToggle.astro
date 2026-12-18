@@ -1,0 +1,59 @@
+---
+import Monitor from 'phosphor-astro/Monitor.astro';
+import Moon from 'phosphor-astro/Moon.astro';
+import Sun from 'phosphor-astro/Sun.astro';
+
+const options = [
+	{ value: 'light', label: 'Light', icon: Sun },
+	{ value: 'system', label: 'System', icon: Monitor },
+	{ value: 'dark', label: 'Dark', icon: Moon },
+];
+---
+
+<fieldset id='theme-toggle' class='rounded-full border border-body-text/10 p-0.5'>
+	<legend class='sr-only'>Theme</legend>
+	<div class='flex'>
+		{options.map(({ value, label, icon: Icon }) => (
+			<label
+				title={label}
+				class='relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-primary has-checked:bg-body-text/8 has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary'
+			>
+				<input
+					type='radio'
+					name='theme'
+					value={value}
+					autocomplete='off'
+					class='absolute inset-0 m-0 cursor-pointer appearance-none opacity-0'
+				/>
+				<Icon width={16} height={16} aria-hidden='true' />
+				<span class='sr-only'>{label}</span>
+			</label>
+		))}
+	</div>
+</fieldset>
+
+<script is:inline>
+	(() => {
+		const toggle = document.getElementById('theme-toggle');
+
+		const sync = () => {
+			const { themePreference } = document.documentElement.dataset;
+			toggle.querySelectorAll('input').forEach((input) => {
+				input.checked = input.value === themePreference;
+			});
+		};
+
+		toggle.addEventListener('change', (event) => {
+			const preference = event.target.value;
+			try {
+				if (preference === 'system') localStorage.removeItem('theme');
+				else localStorage.setItem('theme', preference);
+			} catch {}
+			document.dispatchEvent(new CustomEvent('themechange', { detail: preference }));
+		});
+
+		window.addEventListener('storage', sync);
+		window.addEventListener('pageshow', sync);
+		sync();
+	})();
+</script>

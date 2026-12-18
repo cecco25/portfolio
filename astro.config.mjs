@@ -8,6 +8,12 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://cecco25.vercel.app',
 	integrations: [vue(), sitemap()],
+	markdown: {
+		shikiConfig: {
+			themes: { light: 'github-light', dark: 'github-dark' },
+			defaultColor: 'dark',
+		},
+	},
 	vite: {
 		plugins: [tailwindcss()],
 	},

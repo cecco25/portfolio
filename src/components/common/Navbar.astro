@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from '@components/common/ThemeToggle.astro';
 import Link from '@components/ui/link.vue';
 
 const links = [
@@ -11,16 +12,16 @@ const links = [
 ---
 
 <header id='top' class='border-body-text/10 w-full border-b px-4 py-4'>
-	<nav class='flex flex-col w-full md:flex-row md:items-center justify-between'>
+	<nav class='flex flex-wrap w-full items-center justify-between md:gap-x-4'>
 		<a
 			href='/'
-			class='font-display text-2xl tracking-tighter text-primary hover:underline transition-colors'
+			class='font-display text-xl min-[360px]:text-2xl tracking-tighter text-primary hover:underline transition-colors'
 		>
 			Michael Cecchini
 		</a>
 
 		<div
-			class='py-4 w-full shadow-sm md:static md:block md:w-auto md:bg-transparent md:p-0 md:shadow-none'
+			class='order-last py-4 w-full shadow-sm light:shadow-none md:order-0 md:ml-auto md:static md:block md:w-auto md:bg-transparent md:p-0 md:shadow-none'
 			id='menu-panel'
 			data-open='false'
 		>
@@ -34,5 +35,7 @@ const links = [
 				))}
 			</ul>
 		</div>
+
+		<ThemeToggle />
 	</nav>
 </header>

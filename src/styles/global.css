@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   --color-background: #1f2329;
   --color-primary: #ea1818;
@@ -14,6 +16,16 @@
 @layer base {
   html {
     color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-background: #fbf6f2;
+    --color-primary: #c81212;
+    --color-secondary: #00708f;
+    --color-muted: #5b6067;
+    --color-body-text: #1f2329;
   }
 
   html,
@@ -61,9 +73,11 @@
   }
 
   .grid-bg {
+    --grid-line: color-mix(in srgb, var(--color-body-text) 5%, transparent);
+
     background-image:
-      linear-gradient(rgba(255, 229, 218, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 229, 218, 0.05) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 40px 40px;
     mask-image: radial-gradient(ellipse at top, black 40%, transparent 85%);
   }
@@ -82,6 +96,12 @@
         fill-opacity: 0;
       }
     }
+  }
+
+  [data-theme="light"] .astro-code,
+  [data-theme="light"] .astro-code span {
+    color: var(--shiki-light) !important;
+    background-color: var(--shiki-light-bg) !important;
   }
 
   /* Typography for rendered case study markdown */
@@ -151,7 +171,7 @@
     }
 
     & th {
-      @apply border-b border-body-text/20 pr-4 pb-3 text-left font-display text-[0.7rem] font-normal tracking-[0.15em] text-body-text/40 uppercase;
+      @apply border-b border-body-text/20 pr-4 pb-3 text-left font-display text-[0.7rem] font-normal tracking-[0.15em] text-body-text/40 uppercase light:text-muted;
     }
 
     & td {
