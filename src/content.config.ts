@@ -12,7 +12,6 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     role: z.string(),
     type: z.string(),
-    timeline: z.string(),
     outcomes: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
   }),
 });

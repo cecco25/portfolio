@@ -6,18 +6,17 @@ kind: university
 stack: [Spring Boot, Astro.js, PostgreSQL, RabbitMQ, Vue, Stripe, Docker, Traefik]
 role: Full-stack developer (2-person team)
 type: University project · Parallel and Distributed Systems
-timeline: Apr – May 2026
 ---
 
 ## The brief
 
-This was our project for the Parallel and Distributed Systems course. The task was to build a
-production-like system out of separate services, using asynchronous messaging, consistency under
-concurrent access, and services that don't care where the others are running.
+This was our project for the Parallel and Distributed Systems course. We had to build a
+production-like system out of separate services that communicate through asynchronous messages, stay
+consistent under concurrent access, and don't depend on where the others are running.
 
-We picked a nightclub because it covers a lot in a small space. The club publishes events, people
-buy tickets online, and on the night someone at the door has to tell a valid ticket from a
-screenshot that has already been used.
+We picked a nightclub because a small app covers most of those requirements. The club publishes
+events, people buy tickets online, and on the night someone at the door has to tell a valid ticket
+from a screenshot that has already been used.
 
 ## What we built
 
@@ -26,7 +25,7 @@ screenshot that has already been used.
 - **Admins** manage events, ticket types, prices, and sale windows, follow purchases from a
   dashboard, and check guests in by scanning the QR code with their phone.
 
-The whole thing starts with a single `docker compose up`.
+`docker compose up` starts everything.
 
 ## How it fits together
 

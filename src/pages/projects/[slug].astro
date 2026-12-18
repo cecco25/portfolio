@@ -10,9 +10,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ArrowLeft from 'phosphor-astro/ArrowLeft.astro';
 import ArrowRight from 'phosphor-astro/ArrowRight.astro';
 import Browser from 'phosphor-astro/Browser.astro';
-import CalendarBlank from 'phosphor-astro/CalendarBlank.astro';
 import GraduationCap from 'phosphor-astro/GraduationCap.astro';
-import LockSimple from 'phosphor-astro/LockSimple.astro';
 import Stack from 'phosphor-astro/Stack.astro';
 import User from 'phosphor-astro/User.astro';
 
@@ -34,18 +32,14 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { entry, next } = Astro.props;
-const { title, description, kind, stack, role, type, timeline } = entry.data;
+const { title, description, kind, stack, role, type } = entry.data;
 const { Content, headings } = await render(entry);
 
 const sections = headings.filter((heading) => heading.depth === 2);
 
 const specs = [
 	{ label: 'Role', value: role, icon: User },
-	{ label: 'Timeline', value: timeline, icon: CalendarBlank },
 	{ label: 'Type', value: type, icon: kind === 'university' ? GraduationCap : Browser },
-	...(kind === 'client'
-		? [{ label: 'Project', value: 'Client work, private code', icon: LockSimple }]
-		: []),
 ];
 
 const artById: Partial<Record<string, typeof ParcelArt>> = {
@@ -60,7 +54,7 @@ const focusRing =
 	'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
 ---
 
-<Layout title={`${title} — Case Study · Michael Cecchini`} description={description}>
+<Layout title={`${title} · Michael Cecchini`} description={description}>
 	<section class='relative isolate px-8 py-12'>
 		<div class='grid-bg pointer-events-none absolute inset-0 -z-10' aria-hidden='true'></div>
 
