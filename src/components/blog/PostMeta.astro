@@ -1,0 +1,20 @@
+---
+import { formatDate, type Post } from '@lib/posts';
+
+interface Props {
+	data: Post['data'];
+	class?: string;
+}
+
+const { data, class: className } = Astro.props;
+---
+
+<p class:list={['flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-xs', className]}>
+	<time datetime={data.pubDate.toISOString()} class='text-muted'>
+		{formatDate(data.pubDate)}
+	</time>
+	{data.draft && <span class='text-primary uppercase tracking-widest'>Draft</span>}
+	{data.tags.map((tag) => (
+		<span class='text-secondary'>#{tag}</span>
+	))}
+</p>

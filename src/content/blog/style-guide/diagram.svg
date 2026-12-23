@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300"><rect
+		width="800"
+		height="300"
+		fill="#1f2329"
+	/><g fill="none" stroke="#0093bd" stroke-width="3"><rect
+			x="60"
+			y="110"
+			width="180"
+			height="80"
+			rx="8"
+		/><rect x="310" y="110" width="180" height="80" rx="8" /><rect
+			x="560"
+			y="110"
+			width="180"
+			height="80"
+			rx="8"
+		/><path d="M240 150h70M490 150h70" /></g><g
+		fill="#ffe5da"
+		font-family="monospace"
+		font-size="22"
+		text-anchor="middle"
+	><text x="150" y="157">write</text><text x="400" y="157">push</text><text
+			x="650"
+			y="157"
+		>publish</text></g></svg>

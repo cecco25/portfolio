@@ -1,4 +1,5 @@
 ---
+import TableOfContents from '@components/common/TableOfContents.astro';
 import ContactArt from '@components/projects/ContactArt.astro';
 import FitnessArt from '@components/projects/FitnessArt.astro';
 import NightclubArt from '@components/projects/NightclubArt.astro';
@@ -127,27 +128,11 @@ const focusRing =
 		>
 			{sections.length > 0 && (
 				<aside class='hidden md:col-span-4 md:block'>
-					<nav id='cs-toc' aria-labelledby='cs-toc-label'>
-						<p id='cs-toc-label' class='text-sm text-muted'>
-							Contents
-						</p>
-						<ul class='mt-3 flex flex-col gap-2 border-l border-body-text/10'>
-							{sections.map((heading) => (
-								<li>
-									<a
-										href={`#${heading.slug}`}
-										class={`-ml-px block border-l border-transparent pl-4 text-sm text-muted transition-colors hover:text-body-text aria-[current]:border-primary aria-[current]:text-body-text ${focusRing}`}
-									>
-										{heading.text}
-									</a>
-								</li>
-							))}
-						</ul>
-					</nav>
+					<TableOfContents headings={sections} boundary='#cs-body' />
 				</aside>
 			)}
 
-			<article class='case-study min-w-0 max-w-prose md:col-span-8 md:col-start-5'>
+			<article class='markdown min-w-0 max-w-prose md:col-span-8 md:col-start-5'>
 				<Content />
 			</article>
 		</div>
@@ -177,40 +162,3 @@ const focusRing =
 		</section>
 	)}
 </Layout>
-
-<script>
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-	gsap.registerPlugin(ScrollTrigger);
-
-	const toc = document.getElementById('cs-toc');
-
-	if (toc) {
-		const links = Array.from(toc.querySelectorAll('a'));
-		const setActive = (active?: HTMLAnchorElement) =>
-			links.forEach((link) => {
-				if (link === active) link.setAttribute('aria-current', 'location');
-				else link.removeAttribute('aria-current');
-			});
-
-		gsap.matchMedia().add('(min-width: 768px)', () => {
-			ScrollTrigger.create({
-				trigger: toc,
-				pin: true,
-				start: 'top 48px',
-				endTrigger: '#cs-body',
-				end: () => `bottom ${toc.offsetHeight + 48}px`,
-			});
-
-			links.forEach((link, i) => {
-				ScrollTrigger.create({
-					trigger: link.hash,
-					start: 'clamp(top 100px)',
-					onEnter: () => setActive(link),
-					onLeaveBack: () => setActive(links[i - 1]),
-				});
-			});
-		});
-	}
-</script>

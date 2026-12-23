@@ -8,12 +8,14 @@ interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	type?: 'website' | 'article';
 }
 
 const {
 	title = "Michael Cecchini's Portfolio",
 	description = 'Michael Cecchini is a full-stack developer in Perugia, Italy, building web apps with React, Next.js, Laravel, and Node.js.',
 	image = '/og.png',
+	type = 'website',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -87,7 +89,14 @@ const personSchema = {
 		<meta name='generator' content={Astro.generator} />
 		<title>{title}</title>
 
-		<meta property='og:type' content='website' />
+		<link
+			rel='alternate'
+			type='application/rss+xml'
+			title='Michael Cecchini · Blog'
+			href={new URL('rss.xml', Astro.site)}
+		/>
+
+		<meta property='og:type' content={type} />
 		<meta property='og:title' content={title} />
 		<meta property='og:description' content={description} />
 		<meta property='og:url' content={canonicalURL} />
@@ -105,6 +114,7 @@ const personSchema = {
 		<meta name='twitter:image' content={ogImage} />
 
 		<script type='application/ld+json' set:html={JSON.stringify(personSchema)} />
+		<slot name='head' />
 		<Analytics />
 	</head>
 	<body>

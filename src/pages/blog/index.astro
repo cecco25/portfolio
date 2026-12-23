@@ -1,0 +1,67 @@
+---
+import PostMeta from '@components/blog/PostMeta.astro';
+import Layout from '@layouts/Layout.astro';
+import { getPosts } from '@lib/posts';
+import ArrowUpRight from 'phosphor-astro/ArrowUpRight.astro';
+import Rss from 'phosphor-astro/Rss.astro';
+
+const posts = await getPosts();
+---
+
+<Layout
+	title='Blog · Michael Cecchini'
+	description="Michael Cecchini explains what's changing in the web, AI and tech, while learning it along the way."
+>
+	<section class='relative isolate px-8 py-12 min-h-screen'>
+		<div class='grid-bg pointer-events-none absolute inset-0 -z-10' aria-hidden='true'></div>
+
+		<div class='mx-auto max-w-5xl'>
+			<div class='flex items-end justify-between gap-6'>
+				<h1 class='text-4xl/tight font-bold sm:text-5xl/tight md:text-6xl/tight'>Blog</h1>
+				<a
+					href='/rss.xml'
+					class='mb-2 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
+				>
+					<Rss width={16} height={16} aria-hidden='true' />
+					RSS
+				</a>
+			</div>
+			<p class='mt-4 max-w-2xl text-base leading-relaxed text-body-text/80 md:text-lg'>
+				Notes from a curious developer: new things in web and AI, explained as I learn them.
+			</p>
+
+			{posts.length === 0 ? (
+				<p class='mt-12 border-t border-body-text/10 pt-8 text-muted'>No posts yet.</p>
+			) : (
+				<ul class='mt-12'>
+					{posts.map(({ id, data }) => (
+						<li class='-mx-4 border-t border-body-text/10 first:border-t-0'>
+							<a
+								href={`/blog/${id}`}
+								class='group block rounded-lg px-4 py-8 transition-colors hover:bg-body-text/3 focus-visible:bg-body-text/3 focus-visible:outline-2 focus-visible:outline-primary md:grid md:grid-cols-12 md:items-center md:gap-6'
+							>
+								<div class='md:col-span-11'>
+									<PostMeta data={data} />
+									<h2 class='mt-2 mb-2 text-xl font-bold text-balance transition-colors group-hover:text-primary md:text-2xl'>
+										{data.title}
+									</h2>
+									<p class='max-w-2xl text-sm leading-relaxed text-muted md:text-base'>
+										{data.description}
+									</p>
+								</div>
+								<div class='mt-4 flex items-center md:col-span-1 md:mt-0 md:justify-end'>
+									<ArrowUpRight
+										width={20}
+										height={20}
+										aria-hidden='true'
+										class='text-muted transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary'
+									/>
+								</div>
+							</a>
+						</li>
+					))}
+				</ul>
+			)}
+		</div>
+	</section>
+</Layout>

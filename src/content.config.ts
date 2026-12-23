@@ -16,4 +16,18 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+export const BLOG_TAGS = ["web", "ai", "tech"] as const;
+
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.enum(BLOG_TAGS)).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, blog };

@@ -104,8 +104,8 @@
     background-color: var(--shiki-light-bg) !important;
   }
 
-  /* Typography for rendered case study markdown */
-  .case-study {
+  /* Typography for rendered markdown (case studies and blog posts) */
+  .markdown {
     & h2 {
       @apply mt-12 mb-4 scroll-mt-24 text-2xl/tight font-bold text-balance text-body-text first:mt-0;
     }
@@ -184,6 +184,14 @@
 
     & img {
       @apply my-8 rounded-lg border border-body-text/10;
+    }
+
+    & blockquote {
+      @apply my-8 border-l-2 border-primary pl-5 italic;
+    }
+
+    & hr {
+      @apply my-12 border-body-text/10;
     }
   }
 }
