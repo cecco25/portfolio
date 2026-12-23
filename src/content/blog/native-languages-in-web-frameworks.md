@@ -1,7 +1,7 @@
 ---
 title: Native languages in web frameworks
 description: Next.js and Laravel both started running Go. What changed, and why I'm learning it now.
-pubDate: 2026-12-24
+pubDate: 2026-12-23
 tags: [web]
 draft: false
 ---
