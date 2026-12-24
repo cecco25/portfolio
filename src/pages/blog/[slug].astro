@@ -33,6 +33,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
 const showToc = sections.length >= MIN_TOC_SECTIONS;
 
 const postUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = `/og/blog/${post.id}.png`;
 const articleSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'BlogPosting',
@@ -41,6 +42,7 @@ const articleSchema = {
 	datePublished: pubDate.toISOString(),
 	...(updatedDate && { dateModified: updatedDate.toISOString() }),
 	url: postUrl,
+	image: new URL(ogImage, Astro.site).href,
 	keywords: tags.join(', '),
 	inLanguage: 'en',
 	author: { '@type': 'Person', name: 'Michael Cecchini', url: Astro.site?.toString() },
@@ -50,7 +52,13 @@ const focusRing =
 	'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
 ---
 
-<Layout title={`${title} · Michael Cecchini`} description={description} type='article'>
+<Layout
+	title={`${title} · Michael Cecchini`}
+	description={description}
+	type='article'
+	image={ogImage}
+	imageAlt={`${title}, by Michael Cecchini`}
+>
 	<Fragment slot='head'>
 		<meta property='article:published_time' content={pubDate.toISOString()} />
 		{updatedDate && <meta property='article:modified_time' content={updatedDate.toISOString()} />}

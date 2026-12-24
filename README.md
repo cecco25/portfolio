@@ -29,4 +29,6 @@ pnpm preview
 3. Run `pnpm dev` to preview it. Drafts only show locally.
 4. Set `draft: false` and push. Vercel deploys it.
 
+The og image is generated from the title, description, date and tags.
+
 Tags have to be listed in `BLOG_TAGS` in `src/content.config.ts`. `src/content/blog/style-guide/` shows every Markdown element.

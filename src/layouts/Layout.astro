@@ -8,13 +8,15 @@ interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	imageAlt?: string;
 	type?: 'website' | 'article';
 }
 
 const {
 	title = "Michael Cecchini's Portfolio",
 	description = 'Michael Cecchini is a full-stack developer in Perugia, Italy, building web apps with React, Next.js, Laravel, and Node.js.',
-	image = '/og.png',
+	image = '/og/home.png',
+	imageAlt = 'Michael Cecchini, Full-Stack Developer, from schema to screen',
 	type = 'website',
 } = Astro.props;
 
@@ -101,17 +103,18 @@ const personSchema = {
 		<meta property='og:description' content={description} />
 		<meta property='og:url' content={canonicalURL} />
 		<meta property='og:site_name' content="Michael Cecchini's Portfolio" />
-		<meta name='twitter:card' content='summary' />
 		<meta name='twitter:title' content={title} />
 		<meta name='twitter:description' content={description} />
 
 		<meta property='og:image' content={ogImage} />
+		<meta property='og:image:type' content='image/png' />
 		<meta property='og:image:width' content='1200' />
 		<meta property='og:image:height' content='630' />
-		<meta property='og:image:alt' content='Michael Cecchini — Full-stack developer' />
+		<meta property='og:image:alt' content={imageAlt} />
 
 		<meta name='twitter:card' content='summary_large_image' />
 		<meta name='twitter:image' content={ogImage} />
+		<meta name='twitter:image:alt' content={imageAlt} />
 
 		<script type='application/ld+json' set:html={JSON.stringify(personSchema)} />
 		<slot name='head' />

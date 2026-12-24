@@ -55,7 +55,12 @@ const focusRing =
 	'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
 ---
 
-<Layout title={`${title} · Michael Cecchini`} description={description}>
+<Layout
+	title={`${title} · Michael Cecchini`}
+	description={description}
+	image={`/og/projects/${entry.id}.png`}
+	imageAlt={`${title}, a project by Michael Cecchini`}
+>
 	<section class='relative isolate px-8 py-12'>
 		<div class='grid-bg pointer-events-none absolute inset-0 -z-10' aria-hidden='true'></div>
 
