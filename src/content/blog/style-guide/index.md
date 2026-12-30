@@ -44,14 +44,14 @@ export async function getPosts() {
 
 ![Diagram of the publishing flow: write, push, publish](./diagram.svg)
 
-| Field         | Required | Notes                           |
-| ------------- | -------- | ------------------------------- |
-| `title`       | yes      |                                 |
-| `description` | yes      | Shown in the list and the feed  |
-| `pubDate`     | yes      | `YYYY-MM-DD`                    |
-| `updatedDate` | no       | Shown below the description     |
-| `tags`        | no       | `web`, `ai` or `tech`           |
-| `draft`       | no       | `true` hides it from the build  |
+| Field         | Required | Notes                                                                                           |
+| ------------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `title`       | yes      |                                                                                                 |
+| `description` | yes      | Shown in the list and the feed                                                                  |
+| `pubDate`     | yes      | `YYYY-MM-DD`                                                                                    |
+| `updatedDate` | no       | Shown below the description                                                                     |
+| `tags`        | no       | See [`content.config.ts`](https://github.com/cecco25/portfolio/blob/main/src/content.config.ts) |
+| `draft`       | no       | `true` hides it from the build                                                                  |
 
 ---
 

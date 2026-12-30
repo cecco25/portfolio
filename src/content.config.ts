@@ -17,7 +17,7 @@ const projects = defineCollection({
   }),
 });
 
-export const BLOG_TAGS = ["web", "ai", "tech"] as const;
+export const BLOG_TAGS = ["web", "ai", "tech", "software-design", "books"] as const;
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
