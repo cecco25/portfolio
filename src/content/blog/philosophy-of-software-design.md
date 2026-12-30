@@ -3,7 +3,7 @@ title: Software design is never done
 description: Thoughts and reflections from A Philosophy of Software Design.
 pubDate: 2026-12-30
 tags: [software-design, books, ai]
-draft: true
+draft: false
 ---
 
 _A Philosophy of Software Design_ is a short book by John Ousterhout, a Stanford professor who built it out of his course on software design. It's about one problem, complexity, which he defines as "anything related to the structure of a software system that makes it hard to understand and modify the system."
